@@ -86,11 +86,11 @@ The analysis is threshold-based and monthly. It is not designed to infer sub-mon
 
 ## Data availability
 
-This study uses derived analysis-ready tables from GloFAS, CHIRPS, GLEAM, GSIM and GRDC processing layers. Raw provider data are not redistributed. Derived figure source data and provenance records needed for the figures will be prepared as Source Data.
+This study uses derived analysis-ready tables from GloFAS, CHIRPS, GLEAM, GSIM and GRDC processing layers. Raw provider data are not redistributed. A bounded public release package containing selected derived figure source-data files, provenance manifests and release notes is available at [https://github.com/no838/flood-gnn-wetness-threshold-release](https://github.com/no838/flood-gnn-wetness-threshold-release). Full reruns still require obtaining provider-controlled source data from the official archives.
 
 ## Code availability
 
-Python scripts used to generate the manuscript figures and source-data maps will be made available in a public code repository, subject to provider data-use restrictions.
+Selected Python scripts used to assemble the released manuscript figures, source-data maps and release manifests are available at [https://github.com/no838/flood-gnn-wetness-threshold-release](https://github.com/no838/flood-gnn-wetness-threshold-release). The public repository is a bounded Line A release package and does not include raw provider archives, large caches or unrestricted full-rerun inputs.
 
 ## Acknowledgements
 

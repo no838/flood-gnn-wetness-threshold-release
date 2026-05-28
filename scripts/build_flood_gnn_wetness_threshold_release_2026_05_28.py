@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "outputs" / "flood_gnn_wetness_threshold_release_2026-05-28"
 ASSEMBLY_DIR = ROOT / "outputs" / "nature_water_manuscript_assembly_2026-05-27"
 FULL45_DIR = ROOT / "outputs" / "nature_water_global_memory_threshold_1981_2024_2026-05-27_full45"
+PUBLIC_REPO_URL = "https://github.com/no838/flood-gnn-wetness-threshold-release"
 TZ = timezone(timedelta(hours=8))
 NOW = datetime.now(TZ).strftime("%Y-%m-%d %H:%M:%S %Z")
 MAX_FILE_BYTES = 10 * 1024 * 1024
@@ -134,7 +135,15 @@ def require(path: Path) -> Path:
 
 def reset_out_dir() -> None:
     if OUT_DIR.exists():
-        shutil.rmtree(OUT_DIR)
+        for child in OUT_DIR.iterdir():
+            if child.name == ".git":
+                continue
+            if child.is_dir():
+                shutil.rmtree(child)
+            else:
+                child.unlink()
+    else:
+        OUT_DIR.mkdir(parents=True, exist_ok=True)
     for subdir in ["scripts", "source_data", "figures", "docs", "environment", "manifests", "logs"]:
         (OUT_DIR / subdir).mkdir(parents=True, exist_ok=True)
 
@@ -214,6 +223,11 @@ monthly wetness-threshold route.
 This package supports review of downstream figure/source-data assembly and
 release hygiene. It is not a full raw-data rerun archive. Upstream provider
 data must still be accessed from official sources for complete regeneration.
+
+## Public Repository
+
+The current public repository for this release package is:
+{PUBLIC_REPO_URL}
 """
     release_scope = """# Release Scope
 
@@ -240,12 +254,58 @@ pandas
 matplotlib
 scipy
 """
+    gitignore_text = """.DS_Store
+Thumbs.db
+"""
     boundary_note = """# Citation And Reuse Note
 
 This package contains original project code and derived figure/source-data
 tables. Provider-controlled source datasets are not redistributed here. Public
 upload should preserve provider citations and should not imply redistribution
 rights for raw CHIRPS, GLEAM, GloFAS, GSIM or GRDC archives.
+"""
+    public_repo_note = f"""# Public Repository Note
+
+Public repository:
+
+- {PUBLIC_REPO_URL}
+
+This repository contains a bounded Line A release package only. It does not
+redistribute raw CHIRPS, GLEAM, GloFAS, GSIM or GRDC archives, and it should
+not be cited as a full raw-data rerun archive.
+"""
+    mit_license = """MIT License
+
+Copyright (c) 2026
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+"""
+    citation_cff = f"""cff-version: 1.2.0
+message: "If you use this release package, please cite the associated manuscript and repository."
+title: "Flood_GNN Wetness Threshold Release Package"
+repository-code: "{PUBLIC_REPO_URL}"
+type: software
+license: MIT
+abstract: >
+  Bounded Line A release package for the Flood_GNN Nature Water wetness-threshold
+  route, containing selected downstream scripts, derived figure/source-data files,
+  and release manifests without raw provider archives.
 """
     runtime_context = {
         "created_at": NOW,
@@ -255,6 +315,7 @@ rights for raw CHIRPS, GLEAM, GloFAS, GSIM or GRDC archives.
         "project_root_name": ROOT.name,
         "full45_source_dir_name": FULL45_DIR.name,
         "assembly_source_dir_name": ASSEMBLY_DIR.name,
+        "public_repo_url": PUBLIC_REPO_URL,
     }
     figure_map_rows = [
         {
@@ -264,8 +325,12 @@ rights for raw CHIRPS, GLEAM, GloFAS, GSIM or GRDC archives.
         for figure_id, rel_path in SOURCE_DATA_MAP
     ]
     write_text(OUT_DIR / "README.md", readme)
+    write_text(OUT_DIR / ".gitignore", gitignore_text)
+    write_text(OUT_DIR / "LICENSE", mit_license)
+    write_text(OUT_DIR / "CITATION.cff", citation_cff)
     write_text(OUT_DIR / "docs" / "RELEASE_SCOPE.md", release_scope)
     write_text(OUT_DIR / "docs" / "CITATION_AND_REUSE.md", boundary_note)
+    write_text(OUT_DIR / "docs" / "PUBLIC_REPOSITORY_NOTE.md", public_repo_note)
     write_text(OUT_DIR / "environment" / "requirements_release_candidate.txt", requirements_text)
     write_text(
         OUT_DIR / "environment" / "runtime_context.json",
@@ -461,8 +526,12 @@ def main() -> None:
         rows,
         [
             "README.md",
+            ".gitignore",
+            "LICENSE",
+            "CITATION.cff",
             "docs/RELEASE_SCOPE.md",
             "docs/CITATION_AND_REUSE.md",
+            "docs/PUBLIC_REPOSITORY_NOTE.md",
             "environment/requirements_release_candidate.txt",
             "environment/runtime_context.json",
             "manifests/figure_source_map_release.csv",

@@ -1,6 +1,6 @@
 # Flood_GNN Wetness Threshold Release Package
 
-Created: 2026-05-28 18:25:02 UTC+08:00
+Created: 2026-05-28 18:45:50 UTC+08:00
 
 ## Purpose
 
@@ -40,3 +40,8 @@ monthly wetness-threshold route.
 This package supports review of downstream figure/source-data assembly and
 release hygiene. It is not a full raw-data rerun archive. Upstream provider
 data must still be accessed from official sources for complete regeneration.
+
+## Public Repository
+
+The current public repository for this release package is:
+https://github.com/no838/flood-gnn-wetness-threshold-release

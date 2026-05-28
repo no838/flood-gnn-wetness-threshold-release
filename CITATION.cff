@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this release package, please cite the associated manuscript and repository."
+title: "Flood_GNN Wetness Threshold Release Package"
+repository-code: "https://github.com/no838/flood-gnn-wetness-threshold-release"
+type: software
+license: MIT
+abstract: >
+  Bounded Line A release package for the Flood_GNN Nature Water wetness-threshold
+  route, containing selected downstream scripts, derived figure/source-data files,
+  and release manifests without raw provider archives.
