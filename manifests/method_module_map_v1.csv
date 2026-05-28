@@ -1,0 +1,9 @@
+module_id,module,input,operation_output,main_display,supported_claim,boundary
+SM1,Tile-month panel construction,analysis_ready_monthly_panel fields locked in the full45 synthesis,valid monthly tile panel,"Figure 2, Source Data",validity-filtered modelled-flow evidence,No raw data redistribution
+SM2,Wetness-state definition,previous-month GLEAM root-zone soil moisture and rainfall percentiles,wetness state and rainfall percentile,"Figures 1, 3",antecedent wetness as state variable,No event-level causal interpretation
+SM3,High-flow thresholds,same-month GloFAS flow response,Q80/Q90/Q95 indicators,Figure 3,tail-specific high-flow response,Q80 negative blocks universal wording
+SM4,Threshold-discount estimator,wetness-specific event-rate curves,"lambda(q,p)","Figures 1, 3",rainfall threshold discount,"Monthly probability threshold, not daily timing"
+SM5,Uncertainty,tile-block bootstrap draws,"p05, p50, p95 intervals","Figures 1, 3",sampling uncertainty over tiles,Not full measurement-error propagation
+SM6,Controls,"era, leave-region, permutation, rainfall-matched bins",artifact checks,Figure 4,seasonality/region/rainfall-imbalance alternatives,Controls reduce artifacts but do not prove causality
+SM7,Actionable value,blocked validation summaries,"AUC, Brier, top-risk capture gains",Figure 5,monthly risk-identification value beyond rainfall,Not operational daily warning skill
+SM8,Observed anchors,GSIM and GRDC threshold-alignment tables,same-direction observed-flow support,"Figures 1, 5",directional observed anchor,Not global observed replication

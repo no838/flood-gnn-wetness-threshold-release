@@ -1,0 +1,12 @@
+{
+  "completed_batches": 45,
+  "input_tiles": 360,
+  "analysis_ready_tiles": 92,
+  "analysis_ready_monthly_rows": 48478,
+  "primary_q_level": 0.9,
+  "primary_target_probability": 0.1,
+  "primary_lambda_threshold_discount": 0.32386363636363635,
+  "q80_negative_boundary": true,
+  "line_b_evidence_used": false,
+  "raw_data_read": false
+}

@@ -1,0 +1,4 @@
+layer,role,support,claim_boundary
+GloFAS full45,global modelled-flow evidence,92 analysis-ready tiles; 48478 monthly rows,monthly Q90/Q95 tail high-flow threshold discount
+GSIM219,observed-flow main anchor,same-direction Q90 threshold discount,"observed anchor, not full global replication"
+GRDC1736,larger-sample observed support,same-direction Q90 threshold discount,"support layer, not replacement for GSIM"

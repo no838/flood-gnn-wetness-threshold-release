@@ -1,0 +1,13 @@
+{
+  "input_tiles": 360,
+  "analysis_ready_tiles": 92,
+  "analysis_ready_tile_share": 0.25555555555555554,
+  "input_regions": 7,
+  "represented_regions": 6,
+  "zero_ready_regions": [
+    "pacific_margin"
+  ],
+  "max_region_share_of_ready_tiles": 0.33695652173913043,
+  "leave_region_sign_preserved_all": true,
+  "pass_not_single_region_dominated": true
+}

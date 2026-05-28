@@ -1,0 +1,2 @@
+control,observed_lambda_q90_p10,null_draws,null_p05,null_p50,null_p95,pass_observed_above_null_p95
+within-tile-calendar-month wetness permutation,0.32386363636363635,60,0.15520833333333334,0.17045454545454544,0.1819128787878788,True

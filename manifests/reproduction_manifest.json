@@ -1,0 +1,24 @@
+{
+  "created_at": "2026-05-28 18:25:02 UTC+08:00",
+  "release_label": "local upload-ready candidate",
+  "package_root": "/Users/raism/Desktop/Raism/Projects/Flood_GNN_2025/Flood_GNN_2025/outputs/flood_gnn_wetness_threshold_release_2026-05-28",
+  "line": "Line A only",
+  "file_count": 61,
+  "groups": [
+    "docs",
+    "figures",
+    "generated",
+    "manifests",
+    "scripts",
+    "source_data"
+  ],
+  "excluded_content": [
+    "raw provider archives",
+    "large caches and joined panels",
+    "draft DOCX/PDF exports",
+    "submission-system files",
+    "Line B TG_DN artifacts",
+    "credentials and local absolute paths"
+  ],
+  "claim_ceiling": "monthly Q90/Q95 tail high-flow threshold discount in modelled-flow evidence with bounded observed anchors; Q80 negative boundary retained"
+}
